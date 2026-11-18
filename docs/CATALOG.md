@@ -27,12 +27,12 @@ El DOCX master puede vivir en repo (si es pequeño) o sólo en Supabase Storage 
 
 ## Fuentes de verdad (regla autoritativa)
 
-| Información | Autoritativo | Fuente |
-|---|---|---|
-| SKU, title, price_cents, delivery_mode, eidas_level | Prisma | [prisma/seeds/products.json](../prisma/seeds/products.json) → migración seed |
-| `stripe_price_id`, `docuseal_template_id`, versión, `legal_sources`, hashes Storage | Repo | [catalog/manifest.json](../catalog/manifest.json) |
-| `is_active` (visibilidad tienda) | BD en vivo | `products` via `/ops/productos` |
-| `Status` kanban, notas colaborativas | Notion | DB `📦 Catálogo Afiladocs · vigente` |
+| Información                                                                         | Autoritativo | Fuente                                                                       |
+| ----------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
+| SKU, title, price_cents, delivery_mode, eidas_level                                 | Prisma       | [prisma/seeds/products.json](../prisma/seeds/products.json) → migración seed |
+| `stripe_price_id`, `docuseal_template_id`, versión, `legal_sources`, hashes Storage | Repo         | [catalog/manifest.json](../catalog/manifest.json)                            |
+| `is_active` (visibilidad tienda)                                                    | BD en vivo   | `products` via `/ops/productos`                                              |
+| `Status` kanban, notas colaborativas                                                | Notion       | DB `📦 Catálogo Afiladocs · vigente`                                         |
 
 El repo es canónico frente a Notion en todo lo que afecte a producción (IDs externos, versiones, referencias legales). Notion es canónico sólo para `Status` del kanban y `Notas`. Ver detalle en `~/.claude/skills/AFILADOCS_golive/NOTION_INTEGRATION.md`.
 
@@ -59,16 +59,19 @@ draft → qa_legal → template_ready → live → (retired)
 ### 3. `template_ready` → maquetado y templates
 
 **Maquetado DOCX:**
+
 - **[C]** Draft final → DOCX con estilos Afiladocs (fuente, tamaños, cabecera legal, pie con SKU+version).
 - **[C]** `catalog/drafts/<sku>/master-v<version>.docx` + `sha256sum` → anotar en `manifest.storage_sha256`.
 - Para `AFD-RGPD-BASE-001`: empaquetar ZIP con los 4 DOCX del pack + `LEEME.pdf`.
 
 **Subida a Storage:**
+
 - **[A]** Subir el DOCX/ZIP al bucket `templates` de Supabase (privado, no lectura pública).
   Ruta: `<categoria>/<sku>/master-v<version>.<ext>` (p.ej. `rgpd/AFD-RGPD-CES-001/master-v1.0.0.docx`).
 - **[C]** Registrar en `manifest.storage_paths[]`.
 
 **Template DocuSeal** (8 SKUs con delivery_mode docuseal_*):
+
 - **[A]** DocuSeal UI → Templates → New → subir DOCX → anotar cada `{{campo}}` como Field tipado.
 - `signature` fields sólo en `fill_and_sign`. Habilitar verificación SMS/certificado en SKUs AES.
 - Publicar, copiar template ID.
@@ -120,18 +123,18 @@ npx tsx scripts/audit-catalog.ts --all --format json
 
 ### Qué verifica
 
-| Check | Severidad | Condición |
-|---|---|---|
-| `bd.exists` | critical | `products.sku` existe en BD |
-| `bd.stripe_price_id` | warn | BD ↔ manifest coinciden |
-| `bd.docuseal_template_id` | warn | BD ↔ manifest coinciden |
-| `bd.is_active_vs_status` | critical | `is_active=true` ↔ `manifest.status=live` |
-| `legal.review_age` | warn > 9m · critical > 12m | `legal_reviewed_at` dentro de ventana de revisión |
-| `stripe.price.active` | critical | Price activo en Stripe (requiere `STRIPE_SECRET_KEY`) |
-| `stripe.price.currency` | warn | `eur` |
-| `stripe.price.recurring` | critical | Debe ser `null` (no recurring) |
-| `stripe.price.metadata` | warn | `metadata.sku == manifest.sku` |
-| `docuseal.template` | critical | Template accesible via `DOCUSEAL_API_URL` (requiere `DOCUSEAL_API_KEY`) |
+| Check                     | Severidad                  | Condición                                                               |
+| ------------------------- | -------------------------- | ----------------------------------------------------------------------- |
+| `bd.exists`               | critical                   | `products.sku` existe en BD                                             |
+| `bd.stripe_price_id`      | warn                       | BD ↔ manifest coinciden                                                 |
+| `bd.docuseal_template_id` | warn                       | BD ↔ manifest coinciden                                                 |
+| `bd.is_active_vs_status`  | critical                   | `is_active=true` ↔ `manifest.status=live`                               |
+| `legal.review_age`        | warn > 9m · critical > 12m | `legal_reviewed_at` dentro de ventana de revisión                       |
+| `stripe.price.active`     | critical                   | Price activo en Stripe (requiere `STRIPE_SECRET_KEY`)                   |
+| `stripe.price.currency`   | warn                       | `eur`                                                                   |
+| `stripe.price.recurring`  | critical                   | Debe ser `null` (no recurring)                                          |
+| `stripe.price.metadata`   | warn                       | `metadata.sku == manifest.sku`                                          |
+| `docuseal.template`       | critical                   | Template accesible via `DOCUSEAL_API_URL` (requiere `DOCUSEAL_API_KEY`) |
 
 ### Exit codes
 
@@ -169,7 +172,7 @@ jq '.products[] | {sku, status}' catalog/manifest.json
 
 ## Referencias
 
-- [CLAUDE.md § P0b](../CLAUDE.md#p0b--go-live-stripe-live) — estado canónico del go-live.
+- [AGENTS.md § P0b](../AGENTS.md#p0b--go-live-stripe-live) — estado canónico del go-live.
 - [runbooks/golive-stripe-live.md](runbooks/golive-stripe-live.md) — runbook operativo paso a paso.
 - [prisma/seeds/products.json](../prisma/seeds/products.json) — seed BD (fuente inmutable de los 10 SKUs).
 - [src/lib/catalog/query.ts](../src/lib/catalog/query.ts) — queries de lectura con cache.

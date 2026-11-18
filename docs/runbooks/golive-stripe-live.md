@@ -38,6 +38,7 @@ Por cada SKU del seed en [prisma/seeds/products.json](../../prisma/seeds/product
 ## 2. Crear templates DocuSeal (8 SKUs con DOCX)
 
 Aplica a SKUs con `delivery_mode IN (docuseal_fill_and_sign, docuseal_fill_only)`. Los 2 restantes:
+
 - `AFD-RGPD-BASE-001` → pack ZIP, sin template DocuSeal.
 - `AFD-REV-CONTRACT-001` → human review, sin DOCX master.
 
@@ -70,7 +71,7 @@ Por cada SKU (orden libre, recomendado el mismo del paso 1):
 
 ## 4. Rotar webhook secret Stripe LIVE
 
-Pendiente desde 2026-04-14 (CLAUDE.md § "P0b — Go-live Stripe LIVE" paso 4):
+Pendiente desde 2026-04-14 (AGENTS.md § "P0b — Go-live Stripe LIVE" paso 4):
 
 1. Stripe Dashboard → Webhooks → endpoint `https://afiladocs.com/api/webhooks/stripe` → **Roll signing secret**.
 2. Vercel → env vars → `STRIPE_WEBHOOK_SECRET` = nuevo `whsec_...` (scope Production).
@@ -83,12 +84,12 @@ Runbook completo de rotación: [rotacion-secretos.md §1](rotacion-secretos.md#1
 
 Mínimo 4 SKUs (uno de cada flujo). Usar cupón 100% descuento para evitar cargos reales, o tarjeta real + refund posterior.
 
-| Flujo | SKU ejemplo | Validar |
-|-------|-------------|---------|
-| `fill_and_sign` | AFD-RGPD-CES-001 | Email DocuSeal → rellenar+firmar → webhook → PDF en Storage `documents/` → email `document-ready` → descarga en `/portal/pedido/[id]` |
-| `fill_only` | AFD-RGPD-REG-001 | Submission en estado `form.completed` sin firma |
-| `download_after_payment` | AFD-RGPD-BASE-001 | Email con URL firmada → descarga ZIP antes de 7 días |
-| `human_review` | AFD-REV-CONTRACT-001 | Orden `intake_pending` → subir doc cliente en `/portal` → ops entrega informe en `/ops/pedido/[id]` |
+| Flujo                    | SKU ejemplo          | Validar                                                                                                                               |
+| ------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `fill_and_sign`          | AFD-RGPD-CES-001     | Email DocuSeal → rellenar+firmar → webhook → PDF en Storage `documents/` → email `document-ready` → descarga en `/portal/pedido/[id]` |
+| `fill_only`              | AFD-RGPD-REG-001     | Submission en estado `form.completed` sin firma                                                                                       |
+| `download_after_payment` | AFD-RGPD-BASE-001    | Email con URL firmada → descarga ZIP antes de 7 días                                                                                  |
+| `human_review`           | AFD-REV-CONTRACT-001 | Orden `intake_pending` → subir doc cliente en `/portal` → ops entrega informe en `/ops/pedido/[id]`                                   |
 
 **[C]** Registrar evidencias (IDs de pedido, timestamps) en `catalog/drafts/<sku>/smoke-test.md`.
 
@@ -97,8 +98,8 @@ Mínimo 4 SKUs (uno de cada flujo). Usar cupón 100% descuento para evitar cargo
 - [ ] `npx tsx scripts/audit-catalog.ts --all` → ✅ en los 10.
 - [ ] Los 10 SKUs en `status: live` en manifest.
 - [ ] Commit + tag `catalog/golive-v1.0.0`.
-- [ ] Actualizar CLAUDE.md § "Estado" → Fase 4 QA y go-live P0b cerrados.
-- [ ] Memoria `project_afiladocs_golive_closed.md` en `~/.claude/projects/-var-home-soyalexendros-Apps-afiladocs-website/memory/`.
+- [ ] Actualizar `docs/00-ESTADO-ACTUAL.md` y AGENTS.md § "P0b — Go-live Stripe LIVE" con el cierre del go-live.
+- [ ] Nota de cierre en `docs/00-ESTADO-ACTUAL.md` y en el PR del go-live.
 
 ## Rollback por SKU
 
@@ -112,7 +113,7 @@ Si un SKU falla tras activar (bug en template, normativa cambia, cliente reporta
 ## Referencias
 
 - [CATALOG.md](../CATALOG.md) — flujo drafts → DocuSeal, semver, audit script.
-- [CLAUDE.md § P0b](../../CLAUDE.md#p0b--go-live-stripe-live) — fuente canónica del estado del go-live.
+- [AGENTS.md § P0b](../../AGENTS.md#p0b--go-live-stripe-live) — fuente canónica del estado del go-live.
 - [runbooks/stripe-webhook-fallido.md](stripe-webhook-fallido.md) — si un `checkout.session.completed` no procesa.
 - [runbooks/recovery-docuseal.md](recovery-docuseal.md) — si el webhook DocuSeal no entrega el PDF firmado.
 - `~/.claude/skills/AFILADOCS_golive/PLAYBOOK.md` — playbook extendido con owners por paso (privado del harness).

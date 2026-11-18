@@ -26,11 +26,11 @@ pnpm run build       # build limpio
 pnpm run smoke       # GET /api/health
 ```
 
-Este bloque está en [CLAUDE.md](../../CLAUDE.md) como regla absoluta. Ningún cambio se considera terminado sin pasar los 4.
+Este bloque está en [AGENTS.md](../../AGENTS.md) como regla absoluta. Ningún cambio se considera terminado sin pasar los 4.
 
 ## 3. TypeScript
 
-- `any` **prohibido** (regla CLAUDE.md). Si realmente no hay forma, usar `unknown` y estrechar con type guards.
+- `any` **prohibido** (regla de AGENTS.md). Si realmente no hay forma, usar `unknown` y estrechar con type guards.
 - `@ts-ignore` sólo con justificación explícita adyacente y enlace a issue si es deuda.
 - Preferir `as unknown as X` sobre doble cast directo; mejor aún, cambiar la firma de la función.
 - Imports absolutos con alias `@/` (mapeado a `src/` en `tsconfig.json`).
@@ -69,6 +69,7 @@ E2E añadidos para flujos de negocio nuevos (checkout, intake, firma, portal bil
 ## 6. Complejidad ciclomática
 
 Reglas actuales (warning):
+
 - `complexity: 10` máx
 - `max-depth: 3`
 - `max-lines: 300` por fichero
@@ -90,6 +91,7 @@ Superar cualquiera de estos requiere: refactor en el mismo PR, o issue de deuda 
 ## 9. Documentación acompañante
 
 Cuando un PR introduce:
+
 - **Nueva ruta API** → actualizar `docs/ROUTES_MAP.md`.
 - **Nuevo cron** → actualizar `docs/CRON_JOBS.md` + `vercel.json`.
 - **Nuevo flujo UI** → actualizar `docs/UI_GUIDE.md` si usa patrones nuevos.

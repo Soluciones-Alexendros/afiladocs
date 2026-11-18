@@ -33,12 +33,12 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 
 ## 1. cleanup-expired-sessions
 
-| Campo | Valor |
-|-------|-------|
-| Schedule | `0 3 * * *` (03:00 UTC diario) |
-| Path | `/api/cron/cleanup-expired-sessions` |
-| Archivo | [src/app/api/cron/cleanup-expired-sessions/route.ts](../src/app/api/cron/cleanup-expired-sessions/route.ts) |
-| SLA | P95 < 10s |
+| Campo    | Valor                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------- |
+| Schedule | `0 3 * * *` (03:00 UTC diario)                                                                              |
+| Path     | `/api/cron/cleanup-expired-sessions`                                                                        |
+| Archivo  | [src/app/api/cron/cleanup-expired-sessions/route.ts](../src/app/api/cron/cleanup-expired-sessions/route.ts) |
+| SLA      | P95 < 10s                                                                                                   |
 
 **Lógica.** Soft-delete (`deleted_at = now`) de `orders` con:
 
@@ -55,12 +55,12 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 
 ## 2. subscription-reminders
 
-| Campo | Valor |
-|-------|-------|
-| Schedule | `0 9 * * 1` (09:00 UTC lunes) |
-| Path | `/api/cron/subscription-reminders` |
-| Archivo | [src/app/api/cron/subscription-reminders/route.ts](../src/app/api/cron/subscription-reminders/route.ts) |
-| SLA | P95 < 30s (depende de Resend) |
+| Campo    | Valor                                                                                                   |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Schedule | `0 9 * * 1` (09:00 UTC lunes)                                                                           |
+| Path     | `/api/cron/subscription-reminders`                                                                      |
+| Archivo  | [src/app/api/cron/subscription-reminders/route.ts](../src/app/api/cron/subscription-reminders/route.ts) |
+| SLA      | P95 < 30s (depende de Resend)                                                                           |
 
 **Lógica.** Selecciona `subscriptions` con `status = 'active'` y `updated_at < now - 25d`; envía email de recordatorio de renovación (top 100).
 
@@ -77,12 +77,12 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 
 ## 3. intake-reminders
 
-| Campo | Valor |
-|-------|-------|
-| Schedule | `0 10 * * *` (10:00 UTC diario) |
-| Path | `/api/cron/intake-reminders` |
-| Archivo | [src/app/api/cron/intake-reminders/route.ts](../src/app/api/cron/intake-reminders/route.ts) |
-| SLA | P95 < 30s |
+| Campo    | Valor                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------- |
+| Schedule | `0 10 * * *` (10:00 UTC diario)                                                             |
+| Path     | `/api/cron/intake-reminders`                                                                |
+| Archivo  | [src/app/api/cron/intake-reminders/route.ts](../src/app/api/cron/intake-reminders/route.ts) |
+| SLA      | P95 < 30s                                                                                   |
 
 **Lógica.** Selecciona `orders` con `status = 'intake_pending'`, `intake_data IS NULL`, `created_at` entre `now - 90d` y `now - 3d` (ventana de recordatorio razonable, top 50).
 
@@ -98,12 +98,12 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 
 ## 4. sla-monitor
 
-| Campo | Valor |
-|-------|-------|
-| Schedule | `0 8 * * 1-5` (08:00 UTC L-V) |
-| Path | `/api/cron/sla-monitor` |
-| Archivo | [src/app/api/cron/sla-monitor/route.ts](../src/app/api/cron/sla-monitor/route.ts) |
-| SLA | P95 < 15s |
+| Campo    | Valor                                                                             |
+| -------- | --------------------------------------------------------------------------------- |
+| Schedule | `0 8 * * 1-5` (08:00 UTC L-V)                                                     |
+| Path     | `/api/cron/sla-monitor`                                                           |
+| Archivo  | [src/app/api/cron/sla-monitor/route.ts](../src/app/api/cron/sla-monitor/route.ts) |
+| SLA      | P95 < 15s                                                                         |
 
 **Lógica.** Detecta documentos con firma pendiente > 7 días:
 
@@ -125,12 +125,12 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 
 ## 5. daily-report
 
-| Campo | Valor |
-|-------|-------|
-| Schedule | `0 7 * * 1-5` (07:00 UTC = 09:00 CET L-V) |
-| Path | `/api/cron/daily-report` |
-| Archivo | [src/app/api/cron/daily-report/route.ts](../src/app/api/cron/daily-report/route.ts) |
-| SLA | P95 < 20s |
+| Campo    | Valor                                                                               |
+| -------- | ----------------------------------------------------------------------------------- |
+| Schedule | `0 7 * * 1-5` (07:00 UTC = 09:00 CET L-V)                                           |
+| Path     | `/api/cron/daily-report`                                                            |
+| Archivo  | [src/app/api/cron/daily-report/route.ts](../src/app/api/cron/daily-report/route.ts) |
+| SLA      | P95 < 20s                                                                           |
 
 **Lógica.** `Promise.all` de 6 métricas de las últimas 24h:
 
@@ -155,13 +155,29 @@ Los 5 crons están declarados en [vercel.json](../vercel.json) y ejecutan server
 ```ts
 try {
   // operación
-  console.log(JSON.stringify({ event: 'cron.{name}.completed', ...metrics, ts: new Date().toISOString() }))
-  return NextResponse.json({ ok: true, ...metrics })
+  console.log(
+    JSON.stringify({
+      event: "cron.{name}.completed",
+      ...metrics,
+      ts: new Date().toISOString(),
+    }),
+  );
+  return NextResponse.json({ ok: true, ...metrics });
 } catch (err) {
-  const message = err instanceof Error ? err.message : 'Unknown'
-  console.error(JSON.stringify({ event: 'cron.{name}.error', message, ts: new Date().toISOString() }))
-  void notifyOpsError({ event: 'cron.{name}.error', message, severity: 'warning' })
-  return NextResponse.json({ error: 'Cron failed' }, { status: 500 })
+  const message = err instanceof Error ? err.message : "Unknown";
+  console.error(
+    JSON.stringify({
+      event: "cron.{name}.error",
+      message,
+      ts: new Date().toISOString(),
+    }),
+  );
+  void notifyOpsError({
+    event: "cron.{name}.error",
+    message,
+    severity: "warning",
+  });
+  return NextResponse.json({ error: "Cron failed" }, { status: 500 });
 }
 ```
 
@@ -185,15 +201,15 @@ Todos son idempotentes: relanzarlos no duplica emails (guardan el último `sent_
 
 ## Variables de entorno
 
-| Variable | Scope | Requerida | Descripción |
-|----------|-------|-----------|-------------|
-| `CRON_SECRET` | Server | sí | Bearer token Vercel Cron → handler |
-| `OPS_EMAIL` | Server | sí | Destinatario alertas (sla-monitor, daily-report, errores) |
-| `RESEND_API_KEY` | Server | sí | Emails transaccionales |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server | sí | Auth Admin API (user email) |
-| `DATABASE_URL` | Server | sí | Prisma (Supavisor pooler puerto 6543) |
+| Variable                    | Scope  | Requerida | Descripción                                               |
+| --------------------------- | ------ | --------- | --------------------------------------------------------- |
+| `CRON_SECRET`               | Server | sí        | Bearer token Vercel Cron → handler                        |
+| `OPS_EMAIL`                 | Server | sí        | Destinatario alertas (sla-monitor, daily-report, errores) |
+| `RESEND_API_KEY`            | Server | sí        | Emails transaccionales                                    |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server | sí        | Auth Admin API (user email)                               |
+| `DATABASE_URL`              | Server | sí        | Prisma (Supavisor pooler puerto 6543)                     |
 
-Matriz completa por entorno (local · CI · Preview · Prod) en [DEPLOY_MANUAL.md](DEPLOY_MANUAL.md#1-matriz-de-entornos). Documentadas también en [CLAUDE.md](../CLAUDE.md) § "Variables de entorno clave".
+Matriz completa por entorno (local · CI · Preview · Prod) en [DEPLOY_MANUAL.md](DEPLOY_MANUAL.md#1-matriz-de-entornos). Documentadas también en [AGENTS.md](../AGENTS.md) § "Variables de entorno clave".
 
 ## Monitoreo
 
@@ -206,8 +222,9 @@ Matriz completa por entorno (local · CI · Preview · Prod) en [DEPLOY_MANUAL.m
 **Cadencia esperada de emails por semana:** ~10-15 (1-2 SLA, 5 daily-report, ~3 intake, 1 subscription lunes).
 
 **Runbooks asociados:**
+
 - [runbooks/stripe-webhook-fallido.md](runbooks/stripe-webhook-fallido.md) — reconciliación manual si un cron de reportes detecta inconsistencias vs Stripe.
 - [runbooks/rotacion-secretos.md](runbooks/rotacion-secretos.md) — rotar `CRON_SECRET` sin downtime.
 - [runbooks/recovery-docuseal.md](runbooks/recovery-docuseal.md) — si `sla-monitor` reporta volumen anómalo por webhook DocuSeal caído.
 
-**Relación con otros docs:** las rutas de estos crons aparecen también en [ROUTES_MAP.md § Cron](ROUTES_MAP.md#cron-vercel-cron--get). Los emails disparados usan las plantillas de [src/emails/](../src/emails/) listadas en [CLAUDE.md § Emails transaccionales](../CLAUDE.md#emails-transaccionales-13-plantillas-react-email).
+**Relación con otros docs:** las rutas de estos crons aparecen también en [ROUTES_MAP.md § Cron](ROUTES_MAP.md#cron-vercel-cron--get). Los emails disparados usan las plantillas de [src/emails/](../src/emails/) listadas en [AGENTS.md § Emails transaccionales](../AGENTS.md#emails-transaccionales-13-plantillas-react-email).

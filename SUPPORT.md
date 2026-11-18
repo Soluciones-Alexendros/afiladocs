@@ -14,7 +14,7 @@
 
 - **Clientes:** formulario en <https://afiladocs.com/contacto> o email a soporte.
 - **Ops / incidentes:** consultar primero los runbooks de [docs/runbooks/](docs/runbooks/).
-- **Desarrollo:** leer [docs/README.md](docs/README.md) y [CLAUDE.md](CLAUDE.md) antes de abrir un PR.
+- **Desarrollo:** leer [docs/README.md](docs/README.md) y [AGENTS.md](AGENTS.md) antes de abrir un PR.
 
 ## Antes de reportar un bug
 
