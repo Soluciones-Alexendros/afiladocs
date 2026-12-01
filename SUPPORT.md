@@ -44,7 +44,7 @@ Recetas paso a paso para escenarios comunes:
 
 ## Stack y entorno
 
-- Node.js 22.x (ver `engines` en [package.json](package.json)).
+- Node.js 24.x (ver `engines` en [package.json](package.json)).
 - Next.js, React, TypeScript, Tailwind, Prisma, Supabase, Stripe, DocuSeal.
 - Comandos principales en [README.md](README.md#comandos).
 

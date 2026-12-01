@@ -27,6 +27,15 @@ overrides:
   "mysql2": "3.23.1"
   # GHSA-ggr8-5vv4-36mx; major transitiva admitida por Prisma 7.10
   "deepmerge-ts": "8.0.0"
-  # GHSA-g3hv-75wg-m249 (minimatch <11.0.1) y GHSA-3g3m-2fjr-6pw4 (glob <=14.0.1)
-  "minimatch@10": "11.0.1"
-  "glob@13": "14.0.2"
+  # GHSA-g3hv-75wg-m249 (minimatch <11.0.1) y GHSA-3g3m-2fjr-6pw4 (glob <=14.0.1).
+  # Selectores por major: el tope global de abajo no debe dejar estas líneas en un parche anterior.
+  "minimatch@10": "11.0.10"
+  "glob@13": "14.0.6"
+  # Topes exactos (pnpm 11 lee overrides aquí, no en package.json#pnpm). Sin saltar de major.
+  effect: "3.22.5"
+  minimatch: "11.0.10"
+  glob: "14.0.6"
+  # GHSA-ghv9-86vm-4v8m (cross-spawn >=7 <7.1.0) y GHSA-37g9-w4hg-h9qr (ws).
+  "cross-spawn@7": "7.1.2"
+  "ws@7": "7.5.14"
+  "ws@8": "8.23.1"

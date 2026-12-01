@@ -73,7 +73,7 @@ crearlos como **draft**.
 
 ## Stack y comandos
 
-- Node 22 (`.nvmrc`), pnpm (`packageManager`), TypeScript strict, Next.js,
+- Node 24 (`.nvmrc`), pnpm (`packageManager`), TypeScript strict, Next.js,
   Vitest, Playwright
 - Coverage documentado ≥ 70 % statements en `src/lib/stripe/`,
   `src/lib/orders/`, `src/lib/verifactu/`, `src/app/api/**` — mínimo de flota

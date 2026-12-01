@@ -1,5 +1,5 @@
 # Afiladocs — targets canónicos P1+P2 (lint / test / smoke / validate).
-# Requiere pnpm y Node 22. `smoke` espera un `.next` de `pnpm run build`.
+# Requiere pnpm y Node 24. `smoke` espera un `.next` de `pnpm run build`.
 
 .PHONY: lint test build smoke validate
 
