@@ -131,6 +131,6 @@ El stub [`DECISIONS.md`](DECISIONS.md) apunta aquí.
 
 ## 11. Stack
 
-Next.js App Router · React 19 · TypeScript strict · Tailwind v4 · Node 22 ·
+Next.js App Router · React 19 · TypeScript strict · Tailwind v4 · Node 24 ·
 pnpm · Prisma 7 · Supabase · Stripe · DocuSeal · Verifactu · Resend ·
 Vitest · Playwright · Vercel (`cdg1`).
