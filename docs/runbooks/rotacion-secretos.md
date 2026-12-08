@@ -95,6 +95,6 @@ Rotar cada 90 días o ante sospecha:
 
 ## Referencias
 
-- [CLAUDE.md](../../CLAUDE.md) § "Variables de entorno clave".
+- [AGENTS.md](../../AGENTS.md) § "Variables de entorno clave".
 - [guias/guia-seguridad.md](../guias/guia-seguridad.md) — política general de secretos.
-- `~/.claude/projects/-var-home-soyalexendros/memory/cross-app-alerts.md` — alertas cruzadas entre apps (Afiladocs reporta aquí si rota un secreto que comparte con otras apps).
+- Alertas cruzadas entre apps: si Afiladocs rota un secreto compartido, anotarlo en la nota del PR y avisar al operador.

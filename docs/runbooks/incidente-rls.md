@@ -43,13 +43,13 @@ Si la segunda query devuelve filas → exposición confirmada.
 
 ### 2. Causa raíz probable
 
-| Categoría | Ejemplo |
-|-----------|---------|
-| **Query sin filtro `user_id`** | `prisma.orders.findFirst({where: {id}})` sin `AND user_id = auth.user.id` |
-| **Server action sin `requireAuth()`** | Handler expone datos antes del gate |
-| **RLS de Supabase desactivada** | `pg_policies` muestra tabla con `rowsecurity = false` |
-| **Signed URL mal generada** | URL sin expiración o firmada con service role key sin check previo |
-| **Cache contaminado** | `unstable_cache` sin tag por `user_id`, devuelve datos de otro |
+| Categoría                             | Ejemplo                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| **Query sin filtro `user_id`**        | `prisma.orders.findFirst({where: {id}})` sin `AND user_id = auth.user.id` |
+| **Server action sin `requireAuth()`** | Handler expone datos antes del gate                                       |
+| **RLS de Supabase desactivada**       | `pg_policies` muestra tabla con `rowsecurity = false`                     |
+| **Signed URL mal generada**           | URL sin expiración o firmada con service role key sin check previo        |
+| **Cache contaminado**                 | `unstable_cache` sin tag por `user_id`, devuelve datos de otro            |
 
 ### 3. Verificar RLS en Supabase
 
@@ -91,6 +91,7 @@ Toda llamada desde portal/API de cliente debe incluir `user_id: user.id` en el `
    ```
 
    Si ya existen pero el bug pasó el filtro de aplicación, confirmar que el cliente usa el **anon key** vía RLS y no el **service role key** en paths que deberían ir RLS-protected.
+
 3. **Purgar cache.** `revalidateTag('orders')` y `revalidateTag('documents')` tras el parche. Si hay Upstash/Redis, flush.
 4. **Rotar sesiones.** Tras el deploy del parche, invalidar todas las sesiones en Supabase Auth si hay sospecha de explotación activa.
 
@@ -128,6 +129,6 @@ Obligatorio si la exposición afecta a datos personales y hay riesgo para derech
 ## Referencias
 
 - [guias/guia-seguridad.md](../guias/guia-seguridad.md) — política RLS y reglas de acceso.
-- [CLAUDE.md](../../CLAUDE.md) — regla absoluta: "SIEMPRE valida rgpd_accepted === true server-side antes de procesar datos personales".
+- [AGENTS.md](../../AGENTS.md) — regla absoluta: "SIEMPRE valida rgpd_accepted === true server-side antes de procesar datos personales".
 - Supabase Docs: <https://supabase.com/docs/guides/database/postgres/row-level-security>
 - AEPD, Guía para la notificación de brechas de datos personales: <https://www.aepd.es/guias/guia-notificacion-brechas-datos.pdf>

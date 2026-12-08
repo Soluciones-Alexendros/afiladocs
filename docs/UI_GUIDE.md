@@ -20,21 +20,21 @@ Definidos en [src/app/globals.css](../src/app/globals.css) bajo `@theme inline`.
 
 ### Light (`:root`)
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--primary` | `42 52% 48%` | Acciones principales (oro Afiladocs) |
-| `--primary-foreground` | `0 0% 100%` | Texto sobre `primary` |
-| `--secondary` | `0 0% 35%` | Acciones secundarias (gris oscuro) |
-| `--accent` | `214 67% 13%` | Acentos oscuros (azul marino) |
-| `--destructive` | `0 84% 60%` | Errores, eliminación |
-| `--muted` / `--muted-foreground` | `0 0% 35%` | Texto atenuado |
-| `--border` | `36 14% 87%` | Bordes por defecto |
-| `--ring` | `42 52% 48%` | Focus ring (= primary) |
-| `--background` | `36 20% 95%` | Fondo página (beige claro) |
-| `--foreground` | `0 0% 10%` | Texto principal |
-| `--card` / `--popover` | `0 0% 100%` | Superficies elevadas |
-| `--input` | `0 0% 100%` | Fondo inputs |
-| `--radius` | `0.5rem` | Base radio (`sm/md/lg/xl` derivados con `calc`) |
+| Token                            | Valor         | Uso                                             |
+| -------------------------------- | ------------- | ----------------------------------------------- |
+| `--primary`                      | `42 52% 48%`  | Acciones principales (oro Afiladocs)            |
+| `--primary-foreground`           | `0 0% 100%`   | Texto sobre `primary`                           |
+| `--secondary`                    | `0 0% 35%`    | Acciones secundarias (gris oscuro)              |
+| `--accent`                       | `214 67% 13%` | Acentos oscuros (azul marino)                   |
+| `--destructive`                  | `0 84% 60%`   | Errores, eliminación                            |
+| `--muted` / `--muted-foreground` | `0 0% 35%`    | Texto atenuado                                  |
+| `--border`                       | `36 14% 87%`  | Bordes por defecto                              |
+| `--ring`                         | `42 52% 48%`  | Focus ring (= primary)                          |
+| `--background`                   | `36 20% 95%`  | Fondo página (beige claro)                      |
+| `--foreground`                   | `0 0% 10%`    | Texto principal                                 |
+| `--card` / `--popover`           | `0 0% 100%`   | Superficies elevadas                            |
+| `--input`                        | `0 0% 100%`   | Fondo inputs                                    |
+| `--radius`                       | `0.5rem`      | Base radio (`sm/md/lg/xl` derivados con `calc`) |
 
 ### Dark (`.dark`)
 
@@ -62,49 +62,49 @@ Set paralelo de tokens (`--sidebar-*`) para el shell de ops/portal: `--sidebar-b
 
 **Regla absoluta:** no editar estos archivos directamente. Si un componente no cubre un caso, crear un wrapper en `src/components/` que lo componga. Las actualizaciones vienen del CLI de shadcn.
 
-| Archivo | Radix primitive | Propósito |
-|---------|-----------------|-----------|
-| `button.tsx` | `@radix-ui/react-slot` | Botón multi-variante (CVA) |
-| `input.tsx` | nativo | Input de texto |
-| `label.tsx` | `@radix-ui/react-label` | Label asociada accesible |
-| `textarea.tsx` | nativo | Textarea |
-| `checkbox.tsx` | `@radix-ui/react-checkbox` | Checkbox estilizado |
-| `select.tsx` | `@radix-ui/react-select` | Select + SelectItem composables |
-| `dialog.tsx` | `@radix-ui/react-dialog` | Modal |
-| `alert-dialog.tsx` | `@radix-ui/react-alert-dialog` | Confirmaciones destructivas |
-| `accordion.tsx` | `@radix-ui/react-accordion` | Secciones plegables |
-| `sheet.tsx` | `@radix-ui/react-dialog` | Drawer lateral (cart, mobile nav) |
-| `tooltip.tsx` | `@radix-ui/react-tooltip` | Tooltip hover/focus |
-| `avatar.tsx` | `@radix-ui/react-avatar` | Avatar + fallback iniciales |
-| `progress.tsx` | `@radix-ui/react-progress` | Barra progreso |
-| `separator.tsx` | `@radix-ui/react-separator` | Divisor horizontal/vertical |
-| `card.tsx` | composición | Card + Header/Title/Content/Footer |
-| `badge.tsx` | composición | Etiquetas de estado |
-| `skeleton.tsx` | composición | Placeholder mientras carga |
-| `table.tsx` | nativo | Table + Thead/Tbody/Tr/Td |
-| `password-input.tsx` | custom | Input con toggle visibilidad |
-| `password-strength.tsx` | custom | Medidor fuerza contraseña |
-| `sonner.tsx` | sonner | Wrapper del Toaster con tokens del tema |
+| Archivo                 | Radix primitive                | Propósito                               |
+| ----------------------- | ------------------------------ | --------------------------------------- |
+| `button.tsx`            | `@radix-ui/react-slot`         | Botón multi-variante (CVA)              |
+| `input.tsx`             | nativo                         | Input de texto                          |
+| `label.tsx`             | `@radix-ui/react-label`        | Label asociada accesible                |
+| `textarea.tsx`          | nativo                         | Textarea                                |
+| `checkbox.tsx`          | `@radix-ui/react-checkbox`     | Checkbox estilizado                     |
+| `select.tsx`            | `@radix-ui/react-select`       | Select + SelectItem composables         |
+| `dialog.tsx`            | `@radix-ui/react-dialog`       | Modal                                   |
+| `alert-dialog.tsx`      | `@radix-ui/react-alert-dialog` | Confirmaciones destructivas             |
+| `accordion.tsx`         | `@radix-ui/react-accordion`    | Secciones plegables                     |
+| `sheet.tsx`             | `@radix-ui/react-dialog`       | Drawer lateral (cart, mobile nav)       |
+| `tooltip.tsx`           | `@radix-ui/react-tooltip`      | Tooltip hover/focus                     |
+| `avatar.tsx`            | `@radix-ui/react-avatar`       | Avatar + fallback iniciales             |
+| `progress.tsx`          | `@radix-ui/react-progress`     | Barra progreso                          |
+| `separator.tsx`         | `@radix-ui/react-separator`    | Divisor horizontal/vertical             |
+| `card.tsx`              | composición                    | Card + Header/Title/Content/Footer      |
+| `badge.tsx`             | composición                    | Etiquetas de estado                     |
+| `skeleton.tsx`          | composición                    | Placeholder mientras carga              |
+| `table.tsx`             | nativo                         | Table + Thead/Tbody/Tr/Td               |
+| `password-input.tsx`    | custom                         | Input con toggle visibilidad            |
+| `password-strength.tsx` | custom                         | Medidor fuerza contraseña               |
+| `sonner.tsx`            | sonner                         | Wrapper del Toaster con tokens del tema |
 
 ## Variantes de Button
 
 Definidas en [src/components/ui/button.tsx](../src/components/ui/button.tsx) usando `class-variance-authority`.
 
-| `variant` | Clases clave |
-|-----------|--------------|
-| `default` | `bg-primary text-primary-foreground hover:bg-primary/90` |
-| `destructive` | `bg-destructive text-white hover:bg-destructive/90` |
-| `outline` | `border bg-background hover:bg-accent hover:text-accent-foreground` |
-| `secondary` | `bg-secondary text-secondary-foreground hover:bg-secondary/80` |
-| `ghost` | `hover:bg-accent hover:text-accent-foreground` |
-| `link` | `text-primary underline-offset-4 hover:underline` |
+| `variant`     | Clases clave                                                        |
+| ------------- | ------------------------------------------------------------------- |
+| `default`     | `bg-primary text-primary-foreground hover:bg-primary/90`            |
+| `destructive` | `bg-destructive text-white hover:bg-destructive/90`                 |
+| `outline`     | `border bg-background hover:bg-accent hover:text-accent-foreground` |
+| `secondary`   | `bg-secondary text-secondary-foreground hover:bg-secondary/80`      |
+| `ghost`       | `hover:bg-accent hover:text-accent-foreground`                      |
+| `link`        | `text-primary underline-offset-4 hover:underline`                   |
 
-| `size` | Clases |
-|--------|--------|
-| `default` | `h-9 px-4 py-2` |
-| `sm` | `h-8 px-3 gap-1.5 rounded-md` |
-| `lg` | `h-10 px-6 rounded-md` |
-| `icon` | `size-9` |
+| `size`    | Clases                        |
+| --------- | ----------------------------- |
+| `default` | `h-9 px-4 py-2`               |
+| `sm`      | `h-8 px-3 gap-1.5 rounded-md` |
+| `lg`      | `h-10 px-6 rounded-md`        |
+| `icon`    | `size-9`                      |
 
 ## Patrón formularios (RHF + Zod)
 
@@ -114,44 +114,58 @@ Dos patrones coexisten en el repo:
 2. **Formularios complejos (ops/productos, registro)** — `react-hook-form` + `zodResolver`. Este es el patrón preferido para nuevos formularios:
 
 ```tsx
-'use client'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { toast } from 'sonner'
+"use client";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 const Schema = z.object({
   email: z.string().email(),
-  rgpd_accepted: z.literal(true, { message: 'Debes aceptar la política' }),
-})
-type FormValues = z.infer<typeof Schema>
+  rgpd_accepted: z.literal(true, { message: "Debes aceptar la política" }),
+});
+type FormValues = z.infer<typeof Schema>;
 
 export function ExampleForm() {
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
     resolver: zodResolver(Schema),
-  })
+  });
 
   async function onSubmit(values: FormValues) {
-    const res = await fetch('/api/contact', { method: 'POST', body: JSON.stringify(values) })
-    if (!res.ok) return toast.error('No se pudo enviar')
-    toast.success('Enviado correctamente')
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      body: JSON.stringify(values),
+    });
+    if (!res.ok) return toast.error("No se pudo enviar");
+    toast.success("Enviado correctamente");
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <Label htmlFor="email">Email</Label>
-      <Input id="email" type="email" {...register('email')} aria-invalid={!!errors.email} />
+      <Input
+        id="email"
+        type="email"
+        {...register("email")}
+        aria-invalid={!!errors.email}
+      />
       {errors.email && <p role="alert">{errors.email.message}</p>}
-      <Button type="submit" disabled={isSubmitting}>Enviar</Button>
+      <Button type="submit" disabled={isSubmitting}>
+        Enviar
+      </Button>
     </form>
-  )
+  );
 }
 ```
 
-**Regla absoluta (CLAUDE.md):** toda API route que reciba datos personales valida Zod + `rgpd_accepted === true` server-side antes de persistir. La validación cliente es mejora UX, no reemplaza la del server.
+**Regla absoluta (AGENTS.md):** toda API route que reciba datos personales valida Zod + `rgpd_accepted === true` server-side antes de persistir. La validación cliente es mejora UX, no reemplaza la del server.
 
 ## Toasts con sonner
 
@@ -160,13 +174,17 @@ export function ExampleForm() {
 - API pública:
 
 ```ts
-import { toast } from 'sonner'
-toast.success('Guardado')
-toast.error('Error al guardar')
-toast.info('Información')
-toast.warning('Cuidado')
-toast('Mensaje neutro')
-toast.promise(fetch('/api/x'), { loading: 'Guardando…', success: 'Hecho', error: 'Falló' })
+import { toast } from "sonner";
+toast.success("Guardado");
+toast.error("Error al guardar");
+toast.info("Información");
+toast.warning("Cuidado");
+toast("Mensaje neutro");
+toast.promise(fetch("/api/x"), {
+  loading: "Guardando…",
+  success: "Hecho",
+  error: "Falló",
+});
 ```
 
 ## Accesibilidad

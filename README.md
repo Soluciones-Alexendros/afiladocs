@@ -78,7 +78,7 @@ Cliente → /tienda · /portal → POST /api/checkout → Stripe → webhook
 Admin (/ops) → /ops/*                          Verifactu → orders → DocuSeal → Storage
 ```
 
-Flujo completo: [CLAUDE.md § Flujo de pago](CLAUDE.md#flujo-de-pago-stripe--verifactu--docuseal).
+Flujo completo: [AGENTS.md § Flujo de pago](AGENTS.md#flujo-de-pago).
 
 ---
 
@@ -88,7 +88,7 @@ Flujo completo: [CLAUDE.md § Flujo de pago](CLAUDE.md#flujo-de-pago-stripe--ver
 
 | Doc                                                      | Contenido                                 |
 | -------------------------------------------------------- | ----------------------------------------- |
-| [CLAUDE.md](CLAUDE.md)                                   | Reglas absolutas, flujo de pago, env vars |
+| [AGENTS.md](AGENTS.md)                                   | Reglas absolutas, flujo de pago, env vars |
 | [docs/00-ESTADO-ACTUAL.md](docs/00-ESTADO-ACTUAL.md)     | Snapshot por eje                          |
 | [docs/01-ROADMAP-MAESTRO.md](docs/01-ROADMAP-MAESTRO.md) | Fases F1–F6                               |
 

@@ -7,22 +7,22 @@
 
 ## Catálogo de workflows
 
-| Workflow | Tipo | Endpoint / schedule | Estado |
-|----------|------|---------------------|--------|
-| BOE/DOGV Monitor | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts` | Activo |
-| AEPD Monitor | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts` | Activo |
-| CGPJ Monitor | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts` | Activo |
-| Contact Form Relay | Webhook | `https://n8n.alexendros.me/webhook/afiladocs-contact` | Pendiente SMTP |
-| Error Router | Webhook | `https://n8n.alexendros.me/webhook/afiladocs-errors` | Pendiente SMTP |
+| Workflow           | Tipo              | Endpoint / schedule                                   | Estado         |
+| ------------------ | ----------------- | ----------------------------------------------------- | -------------- |
+| BOE/DOGV Monitor   | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts`              | Activo         |
+| AEPD Monitor       | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts`              | Activo         |
+| CGPJ Monitor       | Schedule (diario) | Empuja a `POST /api/webhooks/n8n-alerts`              | Activo         |
+| Contact Form Relay | Webhook           | `https://n8n.alexendros.me/webhook/afiladocs-contact` | Pendiente SMTP |
+| Error Router       | Webhook           | `https://n8n.alexendros.me/webhook/afiladocs-errors`  | Pendiente SMTP |
 
 **IDs internos de los workflows** (sólo los ve el admin de la instancia n8n): viven en la memoria privada `reference_n8n_workflows.md` del harness de Claude Code — no se copian al repo para no exponer superficie interna.
 
 ## Variables de entorno
 
-| Variable | Scope | Uso |
-|----------|-------|-----|
-| `N8N_CONTACT_WEBHOOK_URL` | Server | `POST /api/contact` la usa para reenviar el formulario |
-| `N8N_ERROR_WEBHOOK_URL` | Server | Router de errores usa esta URL desde n8n hacia el error handler |
+| Variable                    | Scope  | Uso                                                                                     |
+| --------------------------- | ------ | --------------------------------------------------------------------------------------- |
+| `N8N_CONTACT_WEBHOOK_URL`   | Server | `POST /api/contact` la usa para reenviar el formulario                                  |
+| `N8N_ERROR_WEBHOOK_URL`     | Server | Router de errores usa esta URL desde n8n hacia el error handler                         |
 | `N8N_ALERTS_WEBHOOK_SECRET` | Server | Bearer compartido — verifica `POST /api/webhooks/n8n-alerts` en el handler de Afiladocs |
 
 ## Flujo "alerts ingest" (n8n → Afiladocs)
@@ -75,5 +75,5 @@ curl -X POST https://afiladocs.com/api/webhooks/n8n-alerts \
 
 - [src/app/api/webhooks/n8n-alerts/route.ts](../src/app/api/webhooks/n8n-alerts/route.ts) — handler y validación Bearer.
 - [src/app/api/contact/route.ts](../src/app/api/contact/route.ts) — contact relay origen.
-- [CLAUDE.md § Integraciones n8n](../CLAUDE.md#integraciones-n8n) — resumen canónico.
+- [AGENTS.md § Integraciones n8n](../AGENTS.md#integraciones-n8n) — resumen canónico.
 - [guias/guia-workflows.md](guias/guia-workflows.md) — política de incorporación de workflows nuevos.

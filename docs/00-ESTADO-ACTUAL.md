@@ -48,5 +48,5 @@ Snapshot validado contra el repo en el mismo día. Sustituye a todos los anális
 
 ## Referencias cruzadas
 
-- [CLAUDE.md](../CLAUDE.md) § "Variables de entorno clave" y § "Arquitectura de autenticación y roles"
-- [MEMORY.md](../../.claude/projects/-var-home-soyalexendros-Apps-afiladocs-website/memory/MEMORY.md) entry _"Vercel migration completed"_ (2026-04-02) y _"Afiladocs architecture overview"_
+- [AGENTS.md](../AGENTS.md) § "Variables de entorno clave" y § "Autenticación y roles"
+- [01-ROADMAP-MAESTRO.md](01-ROADMAP-MAESTRO.md) — hoja de ruta vigente (sustituye a la memoria de sesiones anteriores).

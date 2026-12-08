@@ -16,14 +16,19 @@ Todas las rutas en `src/app/api/**/route.ts` responden con JSON consistente usan
 
 ```ts
 export function ok<T>(data: T, init?: ResponseInit) {
-  return Response.json({ ok: true, data }, { status: 200, ...init })
+  return Response.json({ ok: true, data }, { status: 200, ...init });
 }
-export function fail(message: string, status = 400, meta?: Record<string, unknown>) {
-  return Response.json({ ok: false, error: { message, ...meta } }, { status })
+export function fail(
+  message: string,
+  status = 400,
+  meta?: Record<string, unknown>,
+) {
+  return Response.json({ ok: false, error: { message, ...meta } }, { status });
 }
 ```
 
 **Reglas:**
+
 - Envolver toda la lógica en `try/catch`.
 - Loguear errores con `src/lib/log/structured.ts` (formato JSON con `event`, `ts`, contexto).
 - Nunca exponer stack traces ni detalles internos al cliente.
@@ -34,7 +39,7 @@ export function fail(message: string, status = 400, meta?: Record<string, unknow
 - Body, query params y headers validados con Zod en el punto de entrada.
 - Esquemas en `src/lib/schemas/` o junto al módulo de dominio (`src/lib/orders/schemas.ts`, `src/lib/catalog/schemas.ts`).
 - Ante fallo: `fail('Invalid input', 400, { issues })` — nunca procesar entrada sin validar.
-- RGPD: si el handler procesa datos personales, validar `rgpd_accepted === true` **server-side** antes de cualquier operación (ver [CLAUDE.md](../../CLAUDE.md) § "Reglas absolutas").
+- RGPD: si el handler procesa datos personales, validar `rgpd_accepted === true` **server-side** antes de cualquier operación (ver [AGENTS.md](../../AGENTS.md) § "Reglas absolutas").
 
 ## 3. Autenticación y autorización
 
@@ -86,7 +91,7 @@ export function fail(message: string, status = 400, meta?: Record<string, unknow
 ## 9. CI/CD security
 
 - Pipeline CI actualmente sin configurar tras descatalogar GitLab (2026-04-14). Cuando se reintroduzca (GitHub Actions), preservar SAST, Secret Detection y Dependency Scanning como gates no negociables.
-- Nuevas dependencias: ejecutar `npm audit` y confirmar 0 vulnerabilidades *high*/*critical*.
+- Nuevas dependencias: ejecutar `npm audit` y confirmar 0 vulnerabilidades _high_/_critical_.
 - Si aparecen CVE en deps existentes, priorizar bump antes que merge de features.
 
 ## 10. Checklist antes de aceptar un cambio

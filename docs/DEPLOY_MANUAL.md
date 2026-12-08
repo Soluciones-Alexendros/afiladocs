@@ -50,7 +50,7 @@ Fuente canónica: [src/lib/env.ts](../src/lib/env.ts). El script [scripts/check-
 
 ## 2. Pre-push checklist
 
-Obligatorio antes de abrir o actualizar un PR (regla declarada en [CLAUDE.md](../CLAUDE.md)):
+Obligatorio antes de abrir o actualizar un PR (regla declarada en [AGENTS.md](../AGENTS.md)):
 
 ```bash
 npm run ci:local

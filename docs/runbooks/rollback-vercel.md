@@ -6,12 +6,12 @@
 
 ## Cuándo hacer rollback vs forward-fix
 
-| Situación | Acción |
-|-----------|--------|
-| Home rota (500 server-wide), checkout caído, webhooks fallando, CSP bloquea Stripe | **Rollback inmediato.** Investigar con calma luego. |
-| Regresión estética, bug en flujo no crítico, typo visible | **Forward-fix.** Abrir hotfix branch y desplegar corrección. |
-| Migración Prisma ya aplicada + incidente | **NUNCA rollback solo.** El deploy anterior puede no ser compatible con el schema nuevo. Rollback + migración inversa coordinada. |
-| Webhook secret rotado en este deploy | Rollback sólo si el handler soportaba el secret previo (pocos minutos de gracia). Si no, forward-fix. |
+| Situación                                                                          | Acción                                                                                                                            |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Home rota (500 server-wide), checkout caído, webhooks fallando, CSP bloquea Stripe | **Rollback inmediato.** Investigar con calma luego.                                                                               |
+| Regresión estética, bug en flujo no crítico, typo visible                          | **Forward-fix.** Abrir hotfix branch y desplegar corrección.                                                                      |
+| Migración Prisma ya aplicada + incidente                                           | **NUNCA rollback solo.** El deploy anterior puede no ser compatible con el schema nuevo. Rollback + migración inversa coordinada. |
+| Webhook secret rotado en este deploy                                               | Rollback sólo si el handler soportaba el secret previo (pocos minutos de gracia). Si no, forward-fix.                             |
 
 ## Prerrequisitos
 
@@ -69,6 +69,6 @@ Tras cualquier rollback en producción:
 
 ## Referencias
 
-- [CLAUDE.md](../../CLAUDE.md) § "Deploy Vercel".
+- [AGENTS.md](../../AGENTS.md) § "Deploy Vercel".
 - [guias/guia-workflows.md](../guias/guia-workflows.md) — convenciones de branches y CI.
 - [runbooks/stripe-webhook-fallido.md](stripe-webhook-fallido.md) — si el incidente afecta a pagos.
